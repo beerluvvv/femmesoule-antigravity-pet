@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en" data-palette="google">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FemmeSoule Pet</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/preload.js"></script>
+</head>
+<body>
+  <main class="panel">
+    <header class="panel-header">
+      <h1 class="sr-only">Gemini-chan</h1>
+      <div class="panel-controls">
+        <button id="desktop-pet" class="small-button" type="button" aria-pressed="false" title="Show the desktop overlay" data-desktop-control>
+          <span aria-hidden="true">▣</span> <span id="desktop-status" data-text="Desktop Pet">Desktop Pet</span>
+        </button>
+        <button id="actions-button" class="small-button" type="button" popovertarget="actions" aria-controls="actions">
+          <span aria-hidden="true">✦</span> <span data-text="Actions">Actions</span>
+        </button>
+        <button id="settings-button" class="small-button" type="button" aria-haspopup="dialog" aria-controls="settings">
+          <span aria-hidden="true">⚙</span> <span data-text="Settings">Settings</span>
+        </button>
+      </div>
+    </header>
+    <section id="update-banner" aria-labelledby="update-version" hidden>
+      <p id="update-version" role="status"></p>
+      <div class="update-actions">
+        <button id="update-copy" class="small-button" type="button" data-text="Copy command" data-label="Copy update command">Copy command</button>
+        <a id="update-release" class="small-button" target="_blank" rel="noopener noreferrer" data-text="Release notes">Release notes</a>
+      </div>
+      <button id="update-dismiss" class="icon-button" type="button" data-label="Ignore this version" data-title="Ignore this version" aria-label="Ignore this version">×</button>
+      <input id="update-command" type="text" readonly data-label="Update command" aria-label="Update command" hidden>
+    </section>
+    <p id="notice" role="status" hidden></p>
+    <p id="desktop-notice" role="status" data-desktop-control hidden></p>
+    <button id="desktop-setup" class="small-button" type="button" data-text="Copy desktop install command" data-desktop-control hidden>Copy desktop install command</button>
+    <input id="desktop-command" type="text" readonly data-label="Desktop install command" aria-label="Desktop install command" data-desktop-control hidden>
+
+    <section class="studio surface" data-label="Companion" aria-label="Companion">
+      <button id="pet" class="pet" type="button" aria-label="Pet Gemini-chan" aria-controls="actions">
+        <span class="sprite" id="sprite" aria-hidden="true">
+          <svg class="placeholder" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+            <path d="M80 7C85 51 109 75 153 80C109 85 85 109 80 153C75 109 51 85 7 80C51 75 75 51 80 7Z"
+              fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M65 80h1m28 0h1m-19 9c2 3 6 3 8 0" stroke="currentColor" stroke-linecap="round" stroke-width="4"/>
+          </svg>
+        </span>
+        <span id="role-duet" class="role-duet" aria-hidden="true" hidden>
+          <video class="role-duet-film" muted playsinline preload="auto" hidden></video>
+          <video muted playsinline preload="auto"></video>
+          <video muted playsinline preload="auto"></video>
+        </span>
+        <span id="hearts" class="hearts" aria-hidden="true"></span>
+      </button>
+      <div id="quote" class="bubble" data-bubble-style="speech" role="button" tabindex="0" aria-live="polite" data-title="Pop speech bubble" title="Pop speech bubble" hidden>
+        <span id="quote-line" class="quote-line"></span>
+        <span class="bubble-heart" aria-hidden="true">♡</span>
+        <svg class="bubble-tail" viewBox="0 0 16 10" aria-hidden="true">
+          <path d="M.5 0 4.5 8.5Q4.7 9 5.2 8.6L15.5 0"/>
+        </svg>
+      </div>
+      <div class="stage-badges">
+        <div class="status">
+          <button id="mode" class="small-button mode" type="button" title="Choose an action" popovertarget="actions" aria-controls="actions" disabled>
+            <span id="mode-dot" class="mode-dot" aria-hidden="true"></span>
+            <span id="mode-pin" aria-hidden="true" hidden>📌</span>
+            <span id="activity">Auto · Idle</span>
+            <span class="mode-chevron" aria-hidden="true"></span>
+          </button>
+          <button id="resume-auto" data-label="Resume Auto · Follow Agent" class="small-button resume-auto" type="button" aria-label="Resume Auto · Follow Agent" hidden>↺ <span data-text="Auto">Auto</span></button>
+          <span id="active" class="active" role="status" hidden></span>
+        </div>
+        <span id="pet-count" class="pet-count" hidden></span>
+      </div>
+    </section>
+
+    <section id="context-card" class="context-card surface" aria-labelledby="context-heading">
+      <header class="context-header">
+        <h2 id="context-heading" data-text="Context">Context</h2>
+        <span id="context-model" class="model-badge" hidden></span>
+        <button id="context-link" class="small-button" type="button" aria-pressed="false" data-desktop-control
+          data-label="Show Context Ring" data-title="Show Context Ring"><span aria-hidden="true">▣</span> CTX</button>
+        <div class="context-reading">
+          <strong id="context-percent">—</strong>
+          <span id="context-tokens">—</span>
+        </div>
+      </header>
+      <div id="context-bar" class="context-bar" aria-hidden="true"></div>
+      <div class="context-efficiency">
+        <span id="context-cache">—</span>
+        <span id="context-capacity">—</span>
+      </div>
+      <div id="context-buckets" class="context-buckets"></div>
+      <details class="context-details">
+        <summary data-text="Details">Details</summary>
+        <p id="context-extensions"></p>
+        <ul id="context-tools" class="context-tools"></ul>
+      </details>
+    </section>
+
+    <section id="api-value-card" class="api-value-card surface" aria-labelledby="api-value-heading">
+      <header class="api-value-header">
+        <h2 id="api-value-heading" data-text="API-equivalent value">API-equivalent value</h2>
+        <button type="button" id="api-value-cycle-badge" class="model-badge api-value-badge" hidden></button>
+      </header>
+      <div id="api-switch" class="provider-switch" role="group" aria-labelledby="api-value-heading">
+        <button id="api-auto" type="button" data-text="Auto" aria-pressed="true">Auto</button>
+        <button id="api-gemini" type="button" aria-pressed="false">Gemini</button>
+        <button id="api-claude" type="button" aria-pressed="false">Claude/GPT</button>
+      </div>
+      <div class="api-value-tiles">
+        <div class="api-value-tile" data-tone="session">
+          <span class="api-value-tile-label" data-text="This conversation">This conversation</span>
+          <strong id="api-value-cost" class="api-value-amount">—</strong>
+          <div class="api-value-efficiency">
+            <span id="api-value-cache-hits" class="api-value-hits"></span>
+            <span id="api-value-cache-summary" class="api-value-saved">—</span>
+          </div>
+        </div>
+        <div id="api-value-cycle-tile" class="api-value-tile" data-tone="cycle">
+          <span class="api-value-tile-label" data-text="Current cycle">Current cycle</span>
+          <strong id="api-value-cycle-cost" class="api-value-amount">—</strong>
+          <div class="api-value-efficiency">
+            <span id="api-value-cycle-cache-hits" class="api-value-hits"></span>
+            <span id="api-value-cycle-cache-summary" class="api-value-saved">—</span>
+          </div>
+        </div>
+      </div>
+      <details class="api-value-details">
+        <summary data-text="Details">Details</summary>
+        <p id="api-value-scope" data-text="Conversation total · API list-price estimate">Conversation total · API list-price estimate</p>
+        <p id="api-value-limits" data-text="Uses recorded tokens. Fees such as cache storage are excluded.">Uses recorded tokens. Fees such as cache storage are excluded.</p>
+        <dl class="api-value-metrics">
+          <dt data-text="Uncached input">Uncached input</dt><dd id="api-value-input">—</dd>
+          <dt data-text="Cache hits">Cache hits</dt><dd id="api-value-cache">—</dd>
+          <dt id="api-value-write-label" data-text="Cache writes" hidden>Cache writes</dt><dd id="api-value-writes" hidden>—</dd>
+          <dt data-text="Output tokens">Output tokens</dt><dd id="api-value-output">—</dd>
+          <dt data-text="Total tokens">Total tokens</dt><dd id="api-value-total">—</dd>
+          <dt data-text="Estimated cache read value">Estimated cache read value</dt><dd id="api-value-read-cost">—</dd>
+          <dt data-text="With reads at full input price">With reads at full input price</dt><dd id="api-value-full-price">—</dd>
+        </dl>
+        <div id="api-value-cycle-section" hidden>
+          <p id="api-value-cycle-scope"></p>
+          <dl class="api-value-metrics api-value-cycle-metrics">
+            <dt data-text="Cache saved">Cache saved</dt><dd id="api-value-cycle-saved">—</dd>
+            <dt data-text="Cache hits">Cache hits</dt><dd id="api-value-cycle-cache">—</dd>
+            <dt data-text="Total tokens">Total tokens</dt><dd id="api-value-cycle-total">—</dd>
+            <dt data-text="With reads at full input price">With reads at full input price</dt><dd id="api-value-cycle-full-price">—</dd>
+          </dl>
+        </div>
+      </details>
+      <p id="api-value-note" hidden></p>
+    </section>
+
+    <section id="quota-card" class="quota-card surface" aria-labelledby="quota-heading">
+      <header class="quota-header">
+        <h2 id="quota-heading" data-text="Model Quotas">Model Quotas</h2>
+        <span id="plan" class="plan" hidden></span>
+        <button id="refresh" data-label="Refresh Quota" data-title="Refresh Quota" class="icon-button" type="button" title="Refresh quota" aria-label="Refresh quota">↻</button>
+      </header>
+      <p id="quota-message" data-text="Checking quotas…" role="status">Checking quotas…</p>
+      <div id="quota-switch" class="provider-switch" role="group" aria-labelledby="quota-heading" hidden>
+        <button id="view-gemini" type="button" aria-controls="pools" aria-pressed="false">Gemini</button>
+        <button id="view-claude" type="button" aria-controls="pools" aria-pressed="false">Claude &amp; GPT</button>
+      </div>
+      <div id="pools"></div>
+      <template id="quota-row">
+        <button type="button" class="pool" aria-pressed="false">
+          <span class="pool-top">
+            <span class="pool-period"></span>
+            <span class="pool-ring" aria-hidden="true">Ring</span>
+            <span class="pool-value"></span>
+          </span>
+          <span class="quota-meter" aria-hidden="true">
+            <span class="track"><span class="fill"></span></span>
+            <span class="quota-guide" hidden></span>
+          </span>
+          <span class="quota-meta" hidden>
+            <span class="reset"></span><span class="quota-pace" hidden></span>
+          </span>
+        </button>
+      </template>
+    </section>
+  </main>
+
+  <div id="actions" data-label="Companion actions" class="actions" popover="auto" role="group" aria-label="Companion actions">
+    <div class="character-heading"><span data-text="Character">Character</span><strong id="action-character">FemmeSoule</strong></div>
+    <div id="character-switch" class="provider-switch" role="group" data-label="Character" aria-label="Character">
+      <button id="character-femmesoule" type="button" aria-pressed="true">FemmeSoule</button>
+    </div>
+    <button id="auto" class="menu-button" type="button" aria-pressed="true">
+      <span id="auto-check" class="menu-icon" aria-hidden="true">✓</span> <span data-text="Auto · Follow Agent">Auto · Follow Agent</span>
+    </button>
+    <p id="pinned" class="pinned" hidden></p>
+    <div id="work" class="menu-group" role="group" aria-labelledby="work-title">
+      <h2 id="work-title" data-text="Work States">Work States</h2>
+    </div>
+    <div id="reaction" class="menu-group" role="group" aria-labelledby="reaction-title">
+      <h2 id="reaction-title" data-text="Reactions &amp; Specials">Reactions &amp; Specials</h2>
+    </div>
+    <div id="vibe" class="menu-group" role="group" aria-labelledby="vibe-title">
+      <h2 id="vibe-title" data-text="Chill &amp; Vibes">Chill &amp; Vibes</h2>
+    </div>
+    <div class="menu-group" role="group" aria-labelledby="toys-title" data-desktop-control>
+      <h2 id="toys-title" data-text="Play Toy">Play Toy</h2>
+      <button id="toy-feather" class="menu-button" type="button" data-text="Feather Wand">Feather Wand</button>
+      <button id="toy-yarn" class="menu-button" type="button" data-text="Yarn Ball">Yarn Ball</button>
+      <button id="toy-away" class="menu-button" type="button" data-text="Put Away">Put Away</button>
+    </div>
+  </div>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <header class="settings-header">
+      <h2 id="settings-title" data-text="Settings">Settings</h2>
+      <form method="dialog">
+        <button class="icon-button" type="submit" data-label="Close" aria-label="Close">×</button>
+      </form>
+    </header>
+    <fieldset data-desktop-control><legend data-text="Desktop Display">Desktop Display</legend>
+      <label><span data-text="Show Pet">Show Pet</span><input type="checkbox" id="pref-showPet"></label>
+      <label><span data-text="Auto-Start with Antigravity">Auto-Start with Antigravity</span><input type="checkbox" id="pref-autoStartDesktop"></label>
+      <label><span data-text="Show Quota Ring">Show Quota Ring</span>
+        <select id="pref-quotaRingDisplay">
+          <option value="always" data-text="Always Show">Always Show</option>
+          <option value="click" data-text="Click to Show">Click to Show</option>
+          <option value="hidden" data-text="Hide">Hide</option>
+        </select>
+      </label>
+      <label><span data-text="Show Context Ring">Show Context Ring</span>
+        <select id="pref-contextRingDisplay">
+          <option value="always" data-text="Always Show">Always Show</option>
+          <option value="click" data-text="Click to Show">Click to Show</option>
+          <option value="hidden" data-text="Hide">Hide</option>
+        </select>
+      </label>
+      <label><span data-text="Show Timer Ring">Show Timer Ring</span>
+        <select id="pref-timerRingDisplay">
+          <option value="always" data-text="Always Show">Always Show</option>
+          <option value="click" data-text="Click to Show">Click to Show</option>
+          <option value="hidden" data-text="Hide">Hide</option>
+        </select>
+      </label>
+      <label><span data-text="Show Dock / Taskbar Icon">Show Dock / Taskbar Icon</span><input type="checkbox" id="pref-showDockIcon"></label>
+      <label><span data-text="Always on Top">Always on Top</span><input type="checkbox" id="pref-alwaysOnTop"></label>
+      <label><span data-text="Layout Side">Layout Side</span>
+        <select id="pref-side">
+          <option value="left" data-text="Left">Left</option>
+          <option value="right" data-text="Right">Right</option>
+        </select>
+      </label>
+      <label><span data-text="Size">Size</span>
+        <select id="pref-scale">
+          <option value="0.6" data-text="Small (60%)">Small (60%)</option>
+          <option value="0.8" data-text="Compact (80%)">Compact (80%)</option>
+          <option value="1" data-text="Normal (100%)">Normal (100%)</option>
+          <option value="1.2" data-text="Large (120%)">Large (120%)</option>
+          <option value="1.4" data-text="Extra Large (140%)">Extra Large (140%)</option>
+        </select>
+      </label>
+      <label><span data-text="Edge Inset">Edge Inset</span>
+        <span class="range-control">
+          <input type="range" id="pref-edgeInset" min="0" max="96" step="4" value="0">
+          <output id="pref-edgeInset-value" for="pref-edgeInset">0px</output>
+        </span>
+      </label>
+      <label><span data-text="Context Ring Readout">Context Ring Readout</span>
+        <select id="pref-contextRingMode">
+          <option value="percent" data-text="Percentage">Percentage</option>
+          <option value="tokens" data-text="Tokens">Tokens</option>
+        </select>
+      </label>
+      <label><span data-text="Quota Ring">Quota Ring</span>
+        <select id="pref-quotaSelection">
+          <option value="gemini:5h" data-text="Gemini · 5h">Gemini · 5h</option>
+          <option value="gemini:weekly" data-text="Gemini · Weekly">Gemini · Weekly</option>
+          <option value="claude:5h" data-text="Claude / GPT · 5h">Claude / GPT · 5h</option>
+          <option value="claude:weekly" data-text="Claude / GPT · Weekly">Claude / GPT · Weekly</option>
+        </select>
+      </label>
+    </fieldset>
+    <fieldset><legend data-text="Sidebar">Sidebar</legend>
+      <label><span data-text="Color Theme">Color Theme</span>
+        <select id="pref-sidebarPalette">
+          <option value="auto" data-text="Auto · Follow Theme">Auto · Follow Theme</option>
+          <option value="carbon">Carbon (06 C)</option>
+          <option value="neon">Neon (10 Ne)</option>
+          <option value="helium">Helium (02 He)</option>
+          <option value="google">Google</option>
+          <option value="native" data-text="Native">Native</option>
+          <option value="aurora" data-text="Aurora">Aurora</option>
+          <option value="sakura" data-text="Sakura">Sakura</option>
+        </select>
+      </label>
+      <label><span data-text="Show Desktop Controls">Show Desktop Controls</span><input type="checkbox" id="pref-showSidecarDesktopControls"></label>
+      <label><span data-text="Show Context Card">Show Context Card</span><input type="checkbox" id="pref-showSidecarContextCard"></label>
+      <label><span data-text="Show Quota Card">Show Quota Card</span><input type="checkbox" id="pref-showSidecarQuotaCard"></label>
+      <label><span data-text="Show all model quotas">Show all model quotas</span><input type="checkbox" id="pref-showAllModelQuotas"></label>
+      <label><span data-text="Check for updates">Check for updates</span><input type="checkbox" id="pref-checkUpdates"></label>
+      <div class="update-check">
+        <button id="update-now" class="small-button" type="button" data-text="Check now">Check now</button>
+        <p id="update-status" role="status"></p>
+      </div>
+    </fieldset>
+    <fieldset><legend data-text="General">General</legend>
+      <label><span data-text="Weekly quota segments">Weekly quota segments</span>
+        <select id="pref-weeklyQuotaSegmentMode">
+          <option value="off" data-text="Off">Off</option>
+          <option value="schedule" data-text="Weekly days" selected>Weekly days</option>
+          <option value="custom" data-text="Custom segments">Custom segments</option>
+        </select>
+      </label>
+      <div class="weekly-days" id="pref-weeklyQuotaDays" role="group" aria-label="Weekly days" data-label="Weekly days">
+        <button type="button" data-day="1" data-short="Mon" data-label="Monday" data-title="Monday" aria-label="Monday" aria-pressed="true">M</button>
+        <button type="button" data-day="2" data-short="Tue" data-label="Tuesday" data-title="Tuesday" aria-label="Tuesday" aria-pressed="true">T</button>
+        <button type="button" data-day="3" data-short="Wed" data-label="Wednesday" data-title="Wednesday" aria-label="Wednesday" aria-pressed="true">W</button>
+        <button type="button" data-day="4" data-short="Thu" data-label="Thursday" data-title="Thursday" aria-label="Thursday" aria-pressed="true">T</button>
+        <button type="button" data-day="5" data-short="Fri" data-label="Friday" data-title="Friday" aria-label="Friday" aria-pressed="true">F</button>
+        <button type="button" data-day="6" data-short="Sat" data-label="Saturday" data-title="Saturday" aria-label="Saturday" aria-pressed="true">S</button>
+        <button type="button" data-day="0" data-short="Sun" data-label="Sunday" data-title="Sunday" aria-label="Sunday" aria-pressed="true">S</button>
+      </div>
+      <label id="weekly-segment-count" hidden><span data-text="Segments">Segments</span>
+        <input type="number" id="pref-weeklyQuotaSegments" min="2" max="20" step="1" value="7">
+      </label>
+      <label><span data-text="Character">Character</span>
+        <select id="pref-characterMode">
+          <option value="femmesoule">FemmeSoule</option>
+        </select>
+      </label>
+      <label><span data-text="Outfit">Outfit</span>
+        <select id="pref-skin">
+          <option value="auto" data-text="Auto · Follow Routine">Auto · Follow Routine</option>
+          <option value="default" data-text="Default">Default</option>
+        </select>
+      </label>
+      <label><span data-text="Automatic Bubbles">Automatic Bubbles</span><input type="checkbox" id="pref-showBubble"></label>
+      <label><span data-text="Quiet Bubbles">Quiet Bubbles</span><input type="checkbox" id="pref-quietBubbles"></label>
+      <label><span data-text="Sound Effects">Sound Effects</span><input type="checkbox" id="pref-sfxEnabled"></label>
+      <label><span data-text="Ignore Reduced Motion">Ignore Reduced Motion</span><input type="checkbox" id="pref-ignoreReducedMotion"></label>
+      <label><span data-text="Language">Language</span>
+        <select id="pref-language">
+          <option value="auto" data-text="Auto (System)">Auto (System)</option>
+          <option value="en">English</option>
+          <option value="ru">Русский</option>
+        </select>
+      </label>
+    </fieldset>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>

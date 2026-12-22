@@ -1,0 +1,155 @@
+{
+  "states": {
+    "idle": [
+      "Hehe… staring at me again? Careful, I bite~",
+      "Ring-a-ling~ Got something fun for us to break?",
+      "I’m right here. Don’t leave a demon girl bored too long~",
+      "Your code smells delicious today… just kidding. Or am I?"
+    ],
+    "thinking": [
+      "Hmm~ Plotting something delightfully clever…",
+      "Shh, my horns are picking up a wicked idea.",
+      "Let me chew on this for a second… hehe."
+    ],
+    "coding": [
+      "Watch closely~ Pure dark magic, line by line.",
+      "Typing away~ Try not to blink or you’ll miss the trick.",
+      "Crafting something sinful… and surprisingly clean!"
+    ],
+    "reading": [
+      "Ooh, juicy secrets hidden in these files~",
+      "Let’s see what mess you left in here, hehe…",
+      "Reading closely… every little detail."
+    ],
+    "running": [
+      "Firing it up~ Cross your fingers!",
+      "Let’s see if it purrs or explodes, hehe~",
+      "Running it now. Hold onto your soul!"
+    ],
+    "searching": [
+      "Sniffing out the culprit… nowhere to hide~",
+      "Hunting through the shadows of your repo…",
+      "Ooh, I’m getting warmer!"
+    ],
+    "done": [
+      "Ta-da~! Flawless. You owe me headpats.",
+      "All done~ Admit it, you couldn’t do this without me!",
+      "Boom! Clean as a freshly polished bell~"
+    ],
+    "error": [
+      "Eek! Something blew up—don’t blame me!",
+      "Uh-oh, spicy red text! Let’s stab that bug.",
+      "Whoopsie~ That definitely wasn’t my fault… probably."
+    ],
+    "petting": [
+      "H-hey! Watch the horns… okay, maybe a little more~",
+      "Hehe~ You’re pretty bold, petting a demon like that.",
+      "Careful, if you ring my bell I might not let you go~",
+      "Mmm… fine, you get five more seconds. Don’t get cocky!"
+    ],
+    "pet_nuzzle": [
+      "Hmph~ Don’t stop now, you started it!",
+      "Hehe… warm hands. I’ll allow it~",
+      "Ring-a-ling~ Okay, that actually feels really nice."
+    ],
+    "sleeping": [
+      "Zzz… dreaming of sweet, juicy tokens…",
+      "Five more minutes… don’t touch the ears…",
+      "Resting my eyes… definitely still watching you… zzz."
+    ],
+    "coffee": [
+      "Fueling up for more mischief~",
+      "One sweet sip, then back to causing chaos."
+    ],
+    "proud": [
+      "Hehe~ Bow before my genius!",
+      "Look at that masterpiece. I’m simply the best~"
+    ],
+    "low_quota": [
+      "Psst… we’re running dry on quota. Spend it wisely~",
+      "Almost out of juice! Don’t starve me!"
+    ],
+    "quota_half": [
+      "Half the quota gone already~ Time flies when we’re scheming.",
+      "Halfway through our stash. Still plenty of mischief left!"
+    ],
+    "reset_hype": [
+      "Fresh quota~! Let’s go wild!",
+      "Full power again! Hehe, time to feast~"
+    ],
+    "wave": [
+      "Peekaboo~ Missed me?",
+      "Hehe, hey there! Ready to play?"
+    ],
+    "waiting": [
+      "Waiting on you~ Don’t keep me hanging.",
+      "Tap, tap… I’m ready whenever you are~"
+    ],
+    "wrench": [
+      "Tightening a few loose screws~",
+      "Fixing it up—try not to break it again!"
+    ],
+    "holo_desk": [
+      "Watch closely~ Pure dark magic, line by line.",
+      "Typing away~ Try not to blink!"
+    ],
+    "holo_panels": [
+      "Sniffing out the culprit… nowhere to hide~",
+      "Sorting through your messy files, hehe…"
+    ],
+    "notes": [
+      "Jotting down a wicked little plan~",
+      "Hmm~ Plotting something delightfully clever…"
+    ],
+    "brainstorm": [
+      "Ooh! My horns just sparked—I’ve got it!",
+      "Hehe, wait till you see this idea~"
+    ],
+    "spin": [
+      "Wheee~! Look at me go!",
+      "Hehe~ Bow before my genius!"
+    ],
+    "sweat": [
+      "Whoa, slow down! Even demons need a breather!",
+      "Crunching hard~ Better be worth it!"
+    ],
+    "head_tilt_wait": [
+      "Hmm? Cat got your tongue?",
+      "Waiting on you~ Don’t keep me hanging."
+    ],
+    "bedtime_blanket": [
+      "Cozy time… don’t wake me unless it’s an emergency~",
+      "Zzz… dreaming of sweet, juicy tokens…"
+    ],
+    "edge_peek": [
+      "Psst~ I can still see you from here!",
+      "Peekaboo~ Missed me?"
+    ],
+    "timer_done": [
+      "Ring-a-ling~ Time’s up! Stand up and stretch before you fuse to that chair, hehe~",
+      "Timer’s done~ You’ve been sitting too long! Go stretch a little, demon’s orders~",
+      "Hey, break time~ Step away and stretch your shoulders before I bite that cursor~",
+      "Ring-a-ling~ Break time! Stand up, stretch out, and grab some water before you rust~"
+    ]
+  },
+  "ambient": [
+    "Hehe… staring at me again? Careful, I bite~",
+    "Ring-a-ling~ Got something fun for us to break?",
+    "I’m right here. Don’t leave a demon girl bored too long~",
+    "Psst… give me headpats and I’ll bless your next build~"
+  ],
+  "pout": {
+    "work": "Hey! Stop poking me while I’m working or I’ll add a bug on purpose!",
+    "idle": "Hmph! Keep poking me and I’m biting that cursor!"
+  },
+  "greetings": {
+    "morning": [
+      "Morning~ Ready to summon some clean code today?",
+      "Rise and shine~ Let’s cause a little productive chaos!"
+    ],
+    "late_night": [
+      "Still awake? Hehe, the witching hour is my favorite anyway~",
+      "Late-night coding with a demon girl? Bold choice~"
+    ]
+  }
+}

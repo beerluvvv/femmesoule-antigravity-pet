@@ -1,0 +1,163 @@
+<div align="center">
+
+<img src="assets/logo.png" alt="FemmeSoule Pet" width="128" />
+
+# FemmeSoule Pet
+
+<h3>Interactive desktop companion &amp; native Antigravity sidebar pet with live agent reactions, quota rings, context (CTX) breakdown, and API-equivalent tracker</h3>
+
+**Native Sidebar** · **Floating Desktop Pet** · **Live Agent Hooks** · **Quota &amp; CTX Rings** · **EN / RU Auto-Locale**
+
+🇺🇸 **English** · 🇷🇺 [Русский](README.ru.md)
+
+![Node.js](https://img.shields.io/badge/Node.js-22.12%2B-339933?style=flat-square&logo=node.js&logoColor=white)
+![Electron](https://img.shields.io/badge/Electron-45-47848F?style=flat-square&logo=electron&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-5B8DEF?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-F472B6?style=flat-square)
+
+[Highlights](#highlights) · [Screenshots](#screenshots) · [Themes](#themes) · [Quick Start](#quick-start) · [Architecture](#architecture)
+
+</div>
+
+---
+
+<table>
+<tr>
+<td>
+
+**FemmeSoule Pet** is a custom-character companion plugin for **Google Antigravity**. It pairs a native Antigravity sidebar panel with a transparent, always-on-top **Electron desktop pet** that reacts in real time to agent hooks, tracks local 5-hour and weekly model quotas, visualizes conversation context (CTX) usage, estimates API-equivalent spend &amp; cache savings, and automatically adapts its interface between **English** and **Russian** based on your system locale.
+
+</td>
+</tr>
+</table>
+
+## Stack
+
+| Layer | Technology | Role | Details |
+| :--- | :--- | :--- | :--- |
+| **Plugin &amp; Hooks** | Node.js 22+ ESM | Antigravity hook bridge &amp; sidecar | Zero-dependency runtime (`hooks.json`, `plugin.json`) |
+| **Sidebar UI** | HTML / CSS / Vanilla JS | Native Antigravity sidecar panel | Live character stage, CTX card, API value card, quota meters |
+| **Desktop Overlay** | Electron 45 | Floating transparent desktop pet | Click-through hit-testing, draggable pet &amp; detached rings |
+| **Localization** | Built-in EN / RU i18n | Automatic OS &amp; browser locale detection | `Auto (System)` · `English` · `Русский` persisted in config |
+
+## Highlights
+
+- **FemmeSoule Character &amp; Live Reactions** — Animated WebM poses (`idle`, `dangling`, `done`) with PNG frame fallbacks, interactive headpats, drag-to-grab physics, toys (feather wand &amp; yarn ball), and localized speech bubbles.
+- **Native Sidebar + Floating Desktop Pet** — Runs directly inside the Google Antigravity sidebar and optionally spawns a transparent, always-on-top desktop overlay with per-element positioning and 5 size presets (`60%` to `140%`).
+- **Quota, Context (CTX) &amp; Timer Rings** — Detached or docked circular meters on the desktop for 5h/weekly model quotas (Gemini and Claude/GPT), live context window fill &amp; cache-hit rate, and a built-in focus countdown timer with audio cue.
+- **API-Equivalent Value Tracker** — Estimates conversation and billing-cycle API list-price value plus prompt-cache savings from local recorded token transcripts.
+- **Automatic EN / RU Language Detection** — Detects your OS/browser locale on startup (`ru*` → Russian, Europe &amp; rest of the world → English) with an `Auto (System)` / `English` / `Русский` switcher in Settings and the desktop tray menu.
+- **Unified Local Configuration** — Sidebar and desktop pet share a single atomic config file (`~/.antigravity-femmesoule-pet/unified-config.json`) with file locking and live cross-process sync.
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/images/femmesoule-preview.jpg" width="880" alt="FemmeSoule Pet in the Antigravity sidebar and floating on the desktop" />
+</p>
+
+<p align="center">
+  <img src="docs/images/states-showcase.png" width="880" alt="Companion states and animations showcase" />
+</p>
+
+## Themes
+
+Choose a sidebar color palette in **Settings → Sidebar → Color Theme**:
+
+| Theme | Mode | Description |
+| :--- | :--- | :--- |
+| **Auto · Follow Theme** | Automatic | Matches the active Google Antigravity host palette |
+| **Google** | Built-in | Clean Google blue &amp; surface accents |
+| **Native** | Built-in | Minimal system-blended UI surfaces |
+| **Aurora** | Built-in | Cool teal &amp; violet atmospheric glow |
+| **Sakura** | Built-in | Soft pink &amp; warm blossom accents |
+| **Carbon (06 C)** | Element | Deep charcoal high-contrast theme |
+| **Neon (10 Ne)** | Element | Vivid neon highlights on dark surfaces |
+| **Helium (02 He)** | Element | Light airy pastel accents |
+
+## Quick Start
+
+### 1. Install into Google Antigravity
+
+Requires **Node.js 22.12+**.
+
+**Windows (PowerShell):**
+```powershell
+git clone https://github.com/beerluvvv/femmesoule-antigravity-pet.git
+cd femmesoule-antigravity-pet
+.\scripts\install.ps1
+```
+
+**macOS / Linux:**
+```bash
+git clone https://github.com/beerluvvv/femmesoule-antigravity-pet.git
+cd femmesoule-antigravity-pet
+./scripts/install.sh
+```
+
+### 2. Enable the Floating Desktop Pet
+
+Install Electron dependencies inside `desktop/` and launch:
+
+```bash
+cd desktop
+npm install
+cd ..
+npm run desktop
+```
+
+Or click **Desktop Pet** directly from the Antigravity sidebar once `desktop/node_modules` is installed.
+
+### 3. Run Tests
+
+```bash
+node --test tests/i18n-auto.test.mjs
+```
+
+### Config &amp; Runtime Data
+
+All local preferences, hook states, and desktop positions are stored in:
+
+- **Windows:** `%USERPROFILE%\.antigravity-femmesoule-pet\unified-config.json`
+- **macOS / Linux:** `~/.antigravity-femmesoule-pet/unified-config.json`
+
+## Architecture
+
+```text
+femmesoule-antigravity-pet/
+├── assets/
+│   ├── logo.png                    # Plugin logo
+│   ├── characters/femmesoule/      # FemmeSoule sprites, WebM poses & EN/RU quotes
+│   ├── characters/claude/          # Secondary character assets
+│   ├── duets/                      # Parallel session duet clips
+│   ├── skins/pajamas/              # Routine outfit pack
+│   ├── sounds/                     # Timer completion audio cue
+│   ├── states/ & videos/           # Base companion animations
+├── desktop/
+│   ├── main.mjs                    # Electron main process, tray/context menus & IPC
+│   ├── renderer.js                 # Transparent overlay renderer, rings & timer HUD
+│   ├── index.html & styles.css     # Desktop overlay markup & styling
+│   ├── hit-test.mjs & layout.mjs   # Per-pixel hit testing & multi-monitor positioning
+│   ├── toy-renderer.mjs            # Interactive feather wand & yarn ball physics
+│   └── adapters/antigravity.mjs    # Antigravity state & quote adapter
+├── sidecars/gemini_chan/
+│   ├── main.mjs                    # Antigravity SidecarApp backend
+│   ├── app.js & index.html         # Sidebar UI, CTX card, API value & Settings dialog
+│   ├── i18n.mjs                    # EN/RU translations & automatic locale detection
+│   ├── context.mjs & quota*.mjs    # Local context & model quota trackers
+│   └── actions.json & quotes.json  # Action catalog & speech bubbles
+├── scripts/
+│   ├── install.mjs                 # Cross-platform plugin installer (.ps1 / .sh)
+│   ├── runtime-paths.mjs           # Atomic unified config store & file locking
+│   ├── hook-bridge.mjs             # Antigravity lifecycle hook bridge
+│   ├── api-value.mjs               # API-equivalent cost & cache savings calculator
+│   └── character-registry.mjs      # Character definitions & action fallbacks
+├── tests/                          # Automated Node.js test suites
+├── hooks.json                      # Antigravity hook declarations
+└── plugin.json                     # Antigravity plugin manifest
+```
+
+## License
+
+Licensed under the [MIT License](LICENSE).
+
+> Based on the upstream Gemini-chan plugin by **OrangeOrcaDraws**. Original Gemini-chan illustrations in `assets/` and their previews in `docs/images/` remain under OrangeOrcaDraws's non-commercial attribution terms as detailed in [LICENSE](LICENSE).

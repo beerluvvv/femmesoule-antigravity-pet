@@ -1,0 +1,295 @@
+{
+  "states": {
+    "idle": [
+      "Mrrp?",
+      "*tail swish*",
+      "Paws at rest.",
+      "Hey, you.",
+      "Cozy here, nya~",
+      "Whiskers on standby.",
+      "I'm keeping your empty tab warm.",
+      "Wake me if the snack drawer opens."
+    ],
+    "thinking": [
+      "*ear twitch*",
+      "Hmm… mrrp.",
+      "Turning it over.",
+      "One more clue…",
+      "Wait, that tracks.",
+      "Whiskers say maybe.",
+      "That's a lot of yarn to untangle.",
+      "Hang on, I've almost got the thread."
+    ],
+    "coding": [
+      "*kneads keys* Coding!",
+      "Paws to keys.",
+      "Tiny patch, nya~",
+      "Mind the semicolons.",
+      "Boop that breakpoint!",
+      "Untangling spaghetti…",
+      "My paws keep hitting Tab instead.",
+      "This diff fits under one paw."
+    ],
+    "reading": [
+      "*ears perk*",
+      "Page turn!",
+      "Buried in docs.",
+      "Found a footnote.",
+      "Lemme reread that.",
+      "Whiskers between pages.",
+      "The answer was hiding in the README.",
+      "Shh, I'm at the good part."
+    ],
+    "running": [
+      "Build zoomies!",
+      "Go, little script!",
+      "Watching the spinner.",
+      "Run run run!",
+      "Paws crossed.",
+      "Chasing green checks.",
+      "I'm rooting for the little progress bar.",
+      "The fans are purring louder than me."
+    ],
+    "done": [
+      "Nailed it, nyaa!",
+      "All green!",
+      "Victory stretch!",
+      "High paw!",
+      "Ship it, mew~",
+      "Clean run. Purr~",
+      "I think we earned a tuna break.",
+      "Green checks look good on us."
+    ],
+    "error": [
+      "Hiss! Bug!",
+      "*fur bristles*",
+      "Bad stack trace!",
+      "Claws out.",
+      "Who let null in?",
+      "Oh, hiss.",
+      "The terminal hissed first, I swear.",
+      "That exception startled all nine lives."
+    ],
+    "low_quota": [
+      "Tuna budget low… nya",
+      "Token crumbs left.",
+      "Stretch that tuna.",
+      "Snack rationing.",
+      "Tiny prompts, pls.",
+      "Almost outta fish.",
+      "Who ate the last token, huh?",
+      "I'm saving one bite for later."
+    ],
+    "petting": [
+      "Purrr~ more pats!",
+      "Headpats pls~",
+      "*purrs*",
+      "Behind the ears!",
+      "Mew~ right there.",
+      "Melting…",
+      "A little to the left, please.",
+      "Congrats, you found the purr button."
+    ],
+    "reset_hype": [
+      "Full bowl, nyaa!",
+      "Tuna restock!",
+      "Tokens are back!",
+      "Refill zoomies!",
+      "Seconds, please!",
+      "*happy chirp*",
+      "Who wants the long answer now?",
+      "Full bowl, full heart, big zoomies."
+    ],
+    "searching": [
+      "Sniff sniff…",
+      "On the trail!",
+      "Found a clue!",
+      "Grep goes brr.",
+      "Whisker sweep.",
+      "Tracking pawprints…",
+      "The clue is under these tabs.",
+      "My whiskers picked up a file path."
+    ],
+    "sweat": [
+      "*frantic kneading*",
+      "Too many tabs!",
+      "Paws on overtime.",
+      "Hold my tuna!",
+      "Queue is spicy.",
+      "Deep breath, nya.",
+      "I've only got the two typing paws.",
+      "Even my tail is pulling overtime."
+    ],
+    "sleeping": [
+      "Catnap… zzz~",
+      "Mmm… pillow says no.",
+      "*tiny snore*",
+      "My paws are asleep.",
+      "Sleepy mew…",
+      "Power nap, nya~",
+      "Five more minutes in the sunbeam.",
+      "I'm dreaming of an unlimited tuna plan."
+    ],
+    "coffee": [
+      "Espresso zoomies.",
+      "Coffee first, mew~",
+      "*sniffs mug*",
+      "Foamy whiskers!",
+      "Tiny sip.",
+      "Warm mug acquired.",
+      "My paw print is in the foam.",
+      "Can the patch wait till after coffee?"
+    ],
+    "proud": [
+      "Paw-some score!",
+      "*smug purr*",
+      "Top cat, obviously.",
+      "New high score!",
+      "Trophy shelf ready.",
+      "Beat my best!",
+      "I'll sign the leaderboard with a pawprint.",
+      "That benchmark looks better with my name."
+    ],
+    "music": [
+      "*tail keeps time*",
+      "Lo-fi paws.",
+      "Play it again!",
+      "Mew-sic break.",
+      "Purring in tune.",
+      "Bass goes meow.",
+      "My tail's doing all the percussion.",
+      "This one's going on the catnap playlist."
+    ],
+    "waiting": [
+      "Still here, mew~",
+      "*slow blink*",
+      "Any minute, nya.",
+      "No rush.",
+      "Spinner watching.",
+      "The queue can wait.",
+      "I can wait. The tuna cannot.",
+      "I'll sit here till it stops spinning."
+    ],
+    "magic": [
+      "Starlight, nya!",
+      "Purr-estidigitation!",
+      "Poof! Patched.",
+      "Wand up.",
+      "A sprinkle of stardust.",
+      "Spell cast, mew~",
+      "My spellbook came with a lockfile.",
+      "I banish this bug with one boop."
+    ],
+    "spin": [
+      "Wheee!",
+      "Tail in orbit.",
+      "One more twirl?",
+      "Watch my landing.",
+      "Still got it!",
+      "Round I go!",
+      "I think my tail lapped me.",
+      "The room can stop spinning now."
+    ],
+    "wave": [
+      "Hiya!",
+      "Paw up!",
+      "Hello down there.",
+      "Oh, you're back!",
+      "Little wave, big hello.",
+      "Mew to you!",
+      "I saved you a sunny spot.",
+      "Can you see my toe beans?"
+    ],
+    "wrench": [
+      "One more turn."
+    ],
+    "notes": [
+      "That goes in the margin."
+    ],
+    "brainstorm": [
+      "Aha! It clicks."
+    ],
+    "dangling": [
+      "Hey, where did the floor go?"
+    ],
+    "eat_tokens": [
+      "Crunchy context!"
+    ],
+    "edge_peek": [
+      "Tap tap. You there?"
+    ],
+    "holo_desk": [
+      "Air keyboard. Real typos.",
+      "Paws on the projected keys!",
+      "This desk fits in my pocket."
+    ],
+    "holo_panels": [
+      "Swipe left for more logs.",
+      "Who opened twelve panels?",
+      "Where did that window float off to?"
+    ],
+    "pout_turn": [
+      "I’m looking this way on purpose."
+    ],
+    "morning_stretch": [
+      "Big stretch, little paws.",
+      "One ear awake. Now both."
+    ],
+    "noon_wrist_stretch": [
+      "Give those wrists a break.",
+      "Paws off the keys for a sec."
+    ],
+    "evening_lamp": [
+      "Time for the moon lamp.",
+      "A little light for our desk."
+    ],
+    "bedtime_blanket": [
+      "Scoot over, star blanket.",
+      "All tucked in, nya~"
+    ],
+    "planet_flick": [
+      "Boop. An orbit!",
+      "There goes my little planet."
+    ],
+    "pet_nuzzle": [
+      "Right there, please.",
+      "Your hand is warm, nya~"
+    ],
+    "head_tilt_wait": [
+      "Did I hear you?",
+      "I’ll be right here."
+    ],
+    "quota_half": [
+      "The star jar’s about half full.",
+      "Still some starlight in the jar."
+    ]
+  },
+  "ambient": [
+    "Boop!",
+    "Sunbeam spotted.",
+    "Snack radar on.",
+    "Got tuna?",
+    "*little stretch*",
+    "Chair claimed.",
+    "Mew for luck!",
+    "Toe beans!",
+    "Window seat, please.",
+    "I put your cursor in time-out.",
+    "Your lap has excellent Wi-Fi.",
+    "The sunbeam moved. This is a crisis."
+  ],
+  "pout": {
+    "work": "Hmph! You made me lose my place!",
+    "idle": "Hmph! Stop poking me, you'll mess up my hair!"
+  },
+  "greetings": {
+    "morning": [
+      "Good morning, nya~",
+      "My ears woke up first."
+    ],
+    "late_night": [
+      "Still up with me?",
+      "The moon’s on night duty too."
+    ]
+  }
+}

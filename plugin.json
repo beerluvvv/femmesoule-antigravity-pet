@@ -1,0 +1,14 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "femmesoule-pet",
+  "displayName": "FemmeSoule Pet",
+  "version": "1.0.0",
+  "description": "Interactive FemmeSoule companion for Google Antigravity: native sidebar, floating desktop pet, live agent reactions, and local quota, context (CTX), and API-equivalent tracker in English and Russian.",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "beerluvvv (based on OrangeOrcaDraws)"
+  },
+  "suggestedPrompts": [
+    "How do I open the FemmeSoule Pet sidebar and floating desktop pet?"
+  ]
+}
