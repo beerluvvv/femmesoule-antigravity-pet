@@ -38,16 +38,21 @@ body[data-side="right"] .bubble-space { justify-items: start; }
 #ring-report:not([hidden]) + #quote { display: none; }
 .bubble {
   --tail-top: 14px;
-  --bubble-joint: #79bda4;
+  --bubble-joint: #a855f7;
   max-width: 100%;
   min-height: 44px;
   margin: 0;
-  padding: 8px 12px;
+  padding: 8px 14px;
   font-size: 16px;
   font-weight: 620;
-  box-shadow: 0 8px 22px var(--bubble-shadow-color), 0 2px 10px #8b9ff52b;
+  box-shadow: 0 8px 22px var(--bubble-shadow-color), 0 0 14px #f472b633, 0 0 20px #a855f72b;
   line-height: 1.26;
   pointer-events: none;
+}
+body[data-side="right"] .bubble { --bubble-joint: #f472b6; }
+#quote:not([data-long]) { --bubble-joint: #c084fc; }
+.bubble:is([data-bubble-style="love"], [data-bubble-style="burst"]) {
+  --bubble-joint: #f472b6;
 }
 :is(#ring-report, #quote[data-long])::before {
   clip-path: polygon(0 0, 100% 0, 100% calc(var(--tail-top) + .5px),
@@ -87,13 +92,8 @@ body[data-side="right"] :is(#ring-report, #quote[data-long])[data-bubble-style="
 body[data-side="right"] :is(#ring-report, #quote[data-long])[data-bubble-style="thought"] .quote-line::after {
   right: calc(100% + 13px);
 }
-.bubble[data-bubble-style="love"] {
-  padding-inline: 16px 34px;
-}
-.bubble[data-bubble-style="love"] .bubble-heart {
-  top: 8px;
-  right: 11px;
-  font-size: 15px;
+.bubble:is([data-bubble-style="love"], [data-bubble-style="burst"]) {
+  padding-inline: 16px;
 }
 .quote-line {
   display: -webkit-box;
@@ -105,14 +105,14 @@ body[data-side="right"] :is(#ring-report, #quote[data-long])[data-bubble-style="
 .bubble-space:has(#quote:not([hidden], [data-long])):not(:has(#ring-report:not([hidden]))) {
   grid-area: character;
   align-self: start;
-  height: 58px;
+  height: 68px;
   padding: 0;
   align-content: end;
   justify-items: center;
   translate: none;
 }
 .bubble-space:has(#quote[data-room]:not([hidden], [data-long])):has(#ring-report[hidden]) {
-  height: 86px;
+  height: 92px;
 }
 #quote:not([data-long]) .bubble-tail {
   left: 54%;
@@ -133,6 +133,7 @@ body[data-side="right"] :is(#ring-report, #quote[data-long])[data-bubble-style="
 }
 #quote[data-long] {
   max-width: 178px;
+  margin-top: 8px;
   transform: translateX(calc(var(--toward-pet) * 6px));
 }
 #quote.is-popping { pointer-events: none; }
@@ -180,9 +181,12 @@ html:is([lang="zh"], [lang="zh-TW"], [lang="ja"]) #quote.bubble { font-size: 15p
   white-space: normal;
 }
 .quota-report-heading { display: flex; justify-content: space-between; gap: 12px; }
+.quota-report-name { min-width: 0; }
 .quota-report-value {
+  flex: none;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .quota-report-meter {
   padding: 4px 6px;
@@ -656,8 +660,17 @@ body:is([data-role="quota"], [data-role="context"], [data-role="timer"]) #ring-r
   max-width: calc(100% - 20px);
   overflow: auto;
   overscroll-behavior: contain;
+  /* Scroll by wheel without a native scrollbar cutting into the neon frame. */
+  scrollbar-width: none;
+  /* Paint frame on the box itself so it stays pinned instead of scrolling with ::before. */
+  border: 1.5px solid transparent;
+  background:
+    radial-gradient(ellipse at 25% 0%, var(--bubble-sheen), var(--bubble-fill) 74%) padding-box,
+    var(--bubble-edge) border-box;
+  background-origin: border-box;
 }
-body:is([data-role="quota"], [data-role="context"], [data-role="timer"]) #ring-report::before { clip-path: none; }
+#ring-report::-webkit-scrollbar { display: none; }
+body:is([data-role="quota"], [data-role="context"], [data-role="timer"]) #ring-report::before { content: none; }
 body:is([data-role="quota"], [data-role="context"], [data-role="timer"]) #ring-report .bubble-tail {
   display: none;
 }

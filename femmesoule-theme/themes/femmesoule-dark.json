@@ -1,0 +1,62 @@
+{
+  "id": "femmesoule-dark",
+  "label": "FemmeSoule",
+  "mode": "dark",
+  "seeds": {
+    "background": "#14131A",
+    "foreground": "#E5E0EE",
+    "primary": "#BA4572",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#F59EC4",
+    "sidebar": "#111017",
+    "card": "#1D1B26",
+    "homeGlow": "#F49AC21C",
+    "border": "#CFC9DC1C",
+    "cardBorder": "#F49AC22C",
+    "link": "#F59EC4",
+    "success": "#72CFA6",
+    "warning": "#EAC47E",
+    "error": "#F0728B",
+    "sidebarStrong": "#0D0C12",
+    "cardStrong": "#252232",
+    "borderStrong": "#CFC9DC36",
+    "cardBorderStrong": "#F49AC24C"
+  },
+  "syntax": {
+    "comment": "#8E869E",
+    "punctuation": "#ADA6BD",
+    "property": "#D8C8F4",
+    "deleted": "#F0728B",
+    "inserted": "#72CFA6",
+    "tag": "#F49AC2",
+    "constant": "#F2B686",
+    "number": "#F2B686",
+    "string": "#A8E0C4",
+    "attrName": "#D8C8F4",
+    "builtin": "#F59EC4",
+    "operator": "#CFC9DC",
+    "variable": "#E5E0EE",
+    "attrValue": "#A8E0C4",
+    "keyword": "#F49AC2",
+    "function": "#C8B8FD",
+    "className": "#F6D3AC",
+    "regex": "#F4A8C8"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-dark.svg",
+      "rendering": "auto",
+      "opacity": 0.96
+    },
+    "chat": {
+      "src": "assets/chat-dark.svg",
+      "rendering": "auto",
+      "opacity": 0.92
+    },
+    "chatColumn": {
+      "src": "assets/chatcol-dark.svg",
+      "rendering": "auto",
+      "opacity": 0.92
+    }
+  }
+}

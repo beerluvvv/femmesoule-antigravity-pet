@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <radialGradient id="col-aura" cx="50%" cy="100%" r="54%" fx="50%" fy="98%">
+      <stop offset="0%" stop-color="#F49AC2" stop-opacity="0.135"/>
+      <stop offset="50%" stop-color="#A68FD1" stop-opacity="0.048"/>
+      <stop offset="100%" stop-color="#14131A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="col-rail" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D5D0E6" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#F49AC2" stop-opacity="0.13"/>
+      <stop offset="78%" stop-color="#D5D0E6" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#F49AC2" stop-opacity="0"/>
+    </linearGradient>
+
+    <style>
+      .aura-breathe { animation: breathe 8.2s ease-in-out infinite; transform-origin: 450px 865px; }
+      .rail-glint-l { animation: slideL 18s ease-in-out infinite; }
+      .rail-glint-r { animation: slideR 21s ease-in-out -7s infinite; }
+
+      .r-far  { animation: riseFar 16s linear infinite; }
+      .r-mid  { animation: riseMid 12s linear infinite; }
+      .r-low  { animation: riseLow 9s ease-in-out infinite; }
+
+      @keyframes breathe {
+        0%, 100% { opacity: 0.68; }
+        50%      { opacity: 1; }
+      }
+      @keyframes slideL {
+        0%, 100% { transform: translateY(0px); opacity: 0.15; }
+        50%      { transform: translateY(240px); opacity: 0.65; }
+      }
+      @keyframes slideR {
+        0%, 100% { transform: translateY(220px); opacity: 0.15; }
+        50%      { transform: translateY(0px); opacity: 0.60; }
+      }
+      @keyframes riseFar {
+        0%   { transform: translateY(36px); opacity: 0; }
+        16%  { opacity: 0.60; }
+        78%  { opacity: 0.28; }
+        100% { transform: translateY(-215px); opacity: 0; }
+      }
+      @keyframes riseMid {
+        0%   { transform: translateY(28px); opacity: 0; }
+        18%  { opacity: 0.56; }
+        75%  { opacity: 0.26; }
+        100% { transform: translateY(-142px); opacity: 0; }
+      }
+      @keyframes riseLow {
+        0%   { transform: translateY(22px); opacity: 0; }
+        22%  { opacity: 0.52; }
+        72%  { opacity: 0.24; }
+        100% { transform: translateY(-88px); opacity: 0; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .aura-breathe, .rail-glint-l, .rail-glint-r, .r-far, .r-mid, .r-low { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <!-- Gossamer reading-column side margin threads with lazy drifting star glints -->
+  <line x1="18" y1="110" x2="18" y2="790" stroke="url(#col-rail)" stroke-width="0.9" stroke-dasharray="3 12"/>
+  <line x1="882" y1="110" x2="882" y2="790" stroke="url(#col-rail)" stroke-width="0.9" stroke-dasharray="3 12"/>
+  <g class="rail-glint-l">
+    <path d="M18,215.5 Q18.8,219.2 22.5,220 Q18.8,220.8 18,224.5 Q17.2,220.8 13.5,220 Q17.2,219.2 18,215.5 Z" fill="#F49AC2"/>
+  </g>
+  <g class="rail-glint-r">
+    <path d="M882,335.5 Q882.8,339.2 886.5,340 Q882.8,340.8 882,344.5 Q881.2,340.8 877.5,340 Q881.2,339.2 882,335.5 Z" fill="#D5D0E6"/>
+  </g>
+
+  <!-- Soft bottom composer aura + gently rising gothic crosses, sparkles & miniature hearts -->
+  <ellipse class="aura-breathe" cx="450" cy="868" rx="412" ry="110" fill="url(#col-aura)"/>
+
+  <g class="r-far" style="animation-duration:16.5s;animation-delay:-2.1s" stroke="#F49AC2" stroke-width="1.15" stroke-linecap="round" stroke-opacity="0.64">
+    <line x1="146" y1="790" x2="146" y2="800"/><line x1="141" y1="795" x2="151" y2="795"/>
+  </g>
+  <g class="r-low" style="animation-duration:8.8s;animation-delay:-4.2s">
+    <path d="M244,791.6 Q244.8,795.2 248.4,796 Q244.8,796.8 244,800.4 Q243.2,796.8 239.6,796 Q243.2,795.2 244,791.6 Z" fill="#FFFFFF" fill-opacity="0.62"/>
+  </g>
+  <g class="r-mid" style="animation-duration:12.4s;animation-delay:-7.4s">
+    <path d="M342.0,795.7 C336.9,792.7 336.5,788.7 339.6,787.8 C341.2,787.4 342.0,789.1 342.0,790.0 C342.0,789.1 342.8,787.4 344.4,787.8 C347.5,788.7 347.1,792.7 342.0,795.7 Z" fill="#F49AC2" fill-opacity="0.48"/>
+  </g>
+  <g class="r-far" style="animation-duration:15.4s;animation-delay:-9.8s" stroke="#D5D0E6" stroke-width="1.1" stroke-linecap="round" stroke-opacity="0.50">
+    <line x1="452" y1="788" x2="452" y2="798"/><line x1="447" y1="793" x2="457" y2="793"/>
+  </g>
+  <g class="r-low" style="animation-duration:8.2s;animation-delay:-1.7s">
+    <path d="M552,790.8 Q552.8,794.2 556.2,795 Q552.8,795.8 552,799.2 Q551.2,795.8 547.8,795 Q551.2,794.2 552,790.8 Z" fill="#F49AC2" fill-opacity="0.60"/>
+  </g>
+  <g class="r-mid" style="animation-duration:11.6s;animation-delay:-5.9s">
+    <path d="M654.0,797.4 C649.4,794.6 649.0,791.0 651.8,790.2 C653.3,789.8 654.0,791.4 654.0,792.2 C654.0,791.4 654.7,789.8 656.2,790.2 C659.0,791.0 658.6,794.6 654.0,797.4 Z" fill="#A68FD1" fill-opacity="0.46"/>
+  </g>
+  <g class="r-far" style="animation-duration:16.8s;animation-delay:-12.3s" stroke="#F49AC2" stroke-width="1.1" stroke-linecap="round" stroke-opacity="0.56">
+    <line x1="744" y1="789" x2="744" y2="797"/><line x1="740" y1="793" x2="748" y2="793"/>
+  </g>
+</svg>

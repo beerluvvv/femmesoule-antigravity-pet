@@ -12,18 +12,19 @@ const packageFiles = [
   'docs/images/femmesoule-preview.jpg'
 ];
 const excluded = new Set(['.git', '.DS_Store', '.runtime', 'node_modules']);
-const usage = 'Usage: node scripts/install.mjs [--t3-code | --no-t3-code] [--register-config <config-dir> ...]';
+const usage = 'Usage: node scripts/install.mjs [--no-theme] [--t3-code | --no-t3-code] [--register-config <config-dir> ...]';
 const expandHome = (p, home = homedir()) => p === '~' ? home
   : typeof p === 'string' && (p.startsWith('~/') || p.startsWith('~\\')) ? join(home, p.slice(2)) : String(p ?? '');
 
 export function parseInstallArgs(argv = process.argv.slice(2)) {
   const registerConfigs = [];
-  let t3Code = 'auto', help = false;
+  let t3Code = 'auto', theme = true, help = false;
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '-h' || arg === '--help') help = true;
     else if (arg === '--t3-code') t3Code = true;
     else if (arg === '--no-t3-code') t3Code = false;
+    else if (arg === '--no-theme') theme = false;
     else if (arg === '--register-config' || arg.startsWith('--register-config=')) {
       const value = arg === '--register-config' ? argv[++i] : arg.slice('--register-config='.length);
       if (!value || (arg === '--register-config' && value.startsWith('-'))) {
@@ -32,7 +33,7 @@ export function parseInstallArgs(argv = process.argv.slice(2)) {
       registerConfigs.push(value);
     } else throw new Error(`Unknown argument: ${arg}\n${usage}`);
   }
-  return { registerConfigs, t3Code, help };
+  return { registerConfigs, t3Code, theme, help };
 }
 
 export function discoverT3CodeConfigDirs({ home = homedir(), env = process.env } = {}) {
@@ -112,6 +113,21 @@ export function installPlugin({
     }
     stdout.write(`FemmeSoule Pet installed at ${destination}\n`);
 
+    let themeInstalled = false;
+    const themeSource = join(source, 'femmesoule-theme');
+    if (parsed.theme && existsSync(join(themeSource, 'plugin.json'))) {
+      const themeDestination = join(pluginsRoot, 'femmesoule-theme');
+      const copyTheme = !existsSync(themeDestination) || realpathSync(themeSource) !== realpathSync(themeDestination);
+      if (copyTheme) {
+        mkdirSync(themeDestination, { recursive: true });
+        cpSync(themeSource, themeDestination, {
+          recursive: true, filter: path => !excluded.has(basename(path))
+        });
+      }
+      themeInstalled = true;
+      stdout.write(`FemmeSoule Theme installed at ${themeDestination}\n`);
+    }
+
     const targets = [...parsed.registerConfigs];
     if (parsed.t3Code !== false) {
       const discovered = discoverT3CodeConfigDirs({ home, env });
@@ -122,10 +138,12 @@ export function installPlugin({
     }
     const registered = [...new Set(targets.map(dir => resolve(expandHome(dir, home))))]
       .map(target => registerPluginInConfig(target, pluginsRoot, { home }));
-    for (const manifestPath of registered) stdout.write(`Registered Gemini-chan in ${manifestPath}\n`);
+    for (const manifestPath of registered) stdout.write(`Registered FemmeSoule Pet in ${manifestPath}\n`);
     stdout.write(registered.length
       ? 'Restart Antigravity, or start a new session in your headless/ACP host (run `node scripts/start-desktop.mjs` or enable Auto-Start).\n'
-      : 'Restart Antigravity and open Gemini-chan in the side panel.\n');
+      : themeInstalled
+        ? 'Restart Antigravity, open FemmeSoule Pet in the side panel, and pick the FemmeSoule theme in Settings.\n'
+        : 'Restart Antigravity and open FemmeSoule Pet in the side panel.\n');
     return 0;
   } catch (error) {
     stderr.write(`Gemini-chan installation failed: ${error.message}\n`);

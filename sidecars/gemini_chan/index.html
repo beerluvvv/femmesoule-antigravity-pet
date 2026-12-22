@@ -38,6 +38,34 @@
     <input id="desktop-command" type="text" readonly data-label="Desktop install command" aria-label="Desktop install command" data-desktop-control hidden>
 
     <section class="studio surface" data-label="Companion" aria-label="Companion">
+      <div class="studio-frame" aria-hidden="true">
+        <svg class="studio-horn studio-horn-l" viewBox="0 0 28 28">
+          <path class="horn-fill" d="M1.5 26C1.5 17 1.5 11 5.5 2 8 7 11 11.5 22 11.5H27V27H1.5Z"/>
+          <path class="horn-stroke" d="M1.5 26C1.5 17 1.5 11 5.5 2 8 7 11 11.5 22 11.5"/>
+        </svg>
+        <svg class="studio-horn studio-horn-r" viewBox="0 0 28 28">
+          <path class="horn-fill" d="M1.5 26C1.5 17 1.5 11 5.5 2 8 7 11 11.5 22 11.5H27V27H1.5Z"/>
+          <path class="horn-stroke" d="M1.5 26C1.5 17 1.5 11 5.5 2 8 7 11 11.5 22 11.5"/>
+        </svg>
+        <svg class="studio-crest-top" viewBox="0 0 112 28">
+          <defs>
+            <linearGradient id="fs-crest-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f9a8d4"/>
+              <stop offset="55%" stop-color="#e879f9"/>
+              <stop offset="100%" stop-color="#a855f7"/>
+            </linearGradient>
+          </defs>
+          <path class="studio-lace" d="M8 12q4.5 5 9 0t9 0 9 0 9 0M68 12q4.5 5 9 0t9 0 9 0 9 0"/>
+          <path class="studio-cross" fill="url(#fs-crest-grad)" d="M56 1.5 57.7 7.4 63.5 9 57.7 10.6 56 23.5 54.3 10.6 48.5 9 54.3 7.4Z"/>
+        </svg>
+        <svg class="studio-lace-bottom" viewBox="0 0 96 10">
+          <path class="studio-lace" d="M6 9q4.5-5.5 9 0t9 0 9 0 9 0 9 0 9 0 9 0 9 0 9 0"/>
+        </svg>
+        <svg class="studio-spark studio-spark-tl" viewBox="0 0 16 16"><path d="M8 1c.5 4.2 2.8 6.5 7 7-4.2.5-6.5 2.8-7 7-.5-4.2-2.8-6.5-7-7 4.2-.5 6.5-2.8 7-7Z"/></svg>
+        <svg class="studio-spark studio-spark-tr" viewBox="0 0 16 16"><path d="M8 1c.5 4.2 2.8 6.5 7 7-4.2.5-6.5 2.8-7 7-.5-4.2-2.8-6.5-7-7 4.2-.5 6.5-2.8 7-7Z"/></svg>
+        <svg class="studio-spark studio-spark-bl" viewBox="0 0 16 16"><path d="M8 1c.5 4.2 2.8 6.5 7 7-4.2.5-6.5 2.8-7 7-.5-4.2-2.8-6.5-7-7 4.2-.5 6.5-2.8 7-7Z"/></svg>
+        <svg class="studio-spark studio-spark-br" viewBox="0 0 16 16"><path d="M8 1c.5 4.2 2.8 6.5 7 7-4.2.5-6.5 2.8-7 7-.5-4.2-2.8-6.5-7-7 4.2-.5 6.5-2.8 7-7Z"/></svg>
+      </div>
       <button id="pet" class="pet" type="button" aria-label="Pet Gemini-chan" aria-controls="actions">
         <span class="sprite" id="sprite" aria-hidden="true">
           <svg class="placeholder" viewBox="0 0 160 160" fill="none" aria-hidden="true">
@@ -54,6 +82,30 @@
         <span id="hearts" class="hearts" aria-hidden="true"></span>
       </button>
       <div id="quote" class="bubble" data-bubble-style="speech" role="button" tabindex="0" aria-live="polite" data-title="Pop speech bubble" title="Pop speech bubble" hidden>
+        <svg class="bubble-horn bubble-horn-l" viewBox="0 0 18 16" aria-hidden="true">
+          <path class="horn-fill" d="M2 15C1 9 2.5 4 6.5 1.5 7 6 9.5 9.5 15.5 11.5V15Z"/>
+          <path class="horn-stroke" d="M2.5 12C1.5 7.5 3 3.5 6.5 1.5 7 5.8 9.5 9.2 15 11"/>
+        </svg>
+        <svg class="bubble-horn bubble-horn-r" viewBox="0 0 18 16" aria-hidden="true">
+          <path class="horn-fill" d="M2 15C1 9 2.5 4 6.5 1.5 7 6 9.5 9.5 15.5 11.5V15Z"/>
+          <path class="horn-stroke" d="M2.5 12C1.5 7.5 3 3.5 6.5 1.5 7 5.8 9.5 9.2 15 11"/>
+        </svg>
+        <svg class="bubble-speech-accent" viewBox="0 0 22 22" aria-hidden="true">
+          <path class="accent-star" d="M11 1c.5 3.6 2.2 5.3 5.8 5.8-3.6.5-5.3 2.2-5.8 5.8-.5-3.6-2.2-5.3-5.8-5.8 3.6-.5 5.3-2.2 5.8-5.8Z"/>
+          <path class="accent-heart" d="M16.5 19.6c-2.2-1.5-3.5-2.6-3.5-4.1 0-1.1.8-1.9 1.8-1.9.7 0 1.3.4 1.7 1 .4-.6 1-1 1.7-1 1 0 1.8.8 1.8 1.9 0 1.5-1.3 2.6-3.5 4.1Z"/>
+        </svg>
+        <svg class="bubble-thought-lace" viewBox="0 0 32 14" aria-hidden="true">
+          <path class="thought-fill" d="M2 13C3 6.5 9 4.5 12 8.5 14 3.5 21.5 3.5 23 8.5 26 6 30 8 29.5 13Z"/>
+          <path class="thought-stroke" d="M2.5 12C3.5 6.5 9 4.8 12 8.5 14 3.8 21.5 3.8 23 8.5 25.8 6.2 29.5 8 29 12"/>
+        </svg>
+        <svg class="bubble-love-hearts" viewBox="0 0 28 24" aria-hidden="true">
+          <path class="love-heart-lg" d="M11 17.5C6.4 14.3 3.5 11.7 3.5 8.4 3.5 5.9 5.4 4 7.8 4c1.5 0 2.6.8 3.2 2 .6-1.2 1.7-2 3.2-2 2.4 0 4.3 1.9 4.3 4.4 0 3.3-2.9 5.9-7.5 9.1Z"/>
+          <path class="love-heart-sm" d="M21 22.2c-2.5-1.8-4.1-3.2-4.1-5 0-1.4 1-2.4 2.3-2.4.8 0 1.5.4 1.8 1.1.3-.7 1-1.1 1.8-1.1 1.3 0 2.3 1 2.3 2.4 0 1.8-1.6 3.2-4.1 5Z"/>
+        </svg>
+        <svg class="bubble-love-sparkles" viewBox="0 0 20 20" aria-hidden="true">
+          <path class="love-spark" d="M12 4c.4 3.4 2 5 5.4 5.4-3.4.4-5 2-5.4 5.4-.4-3.4-2-5-5.4-5.4 3.4-.4 5-2 5.4-5.4Z"/>
+          <path class="love-spark" d="M4.5 1c.2 1.7 1 2.5 2.7 2.7-1.7.2-2.5 1-2.7 2.7-.2-1.7-1-2.5-2.7-2.7 1.7-.2 2.5-1 2.7-2.7Z"/>
+        </svg>
         <span id="quote-line" class="quote-line"></span>
         <span class="bubble-heart" aria-hidden="true">♡</span>
         <svg class="bubble-tail" viewBox="0 0 16 10" aria-hidden="true">
@@ -71,7 +123,6 @@
           <button id="resume-auto" data-label="Resume Auto · Follow Agent" class="small-button resume-auto" type="button" aria-label="Resume Auto · Follow Agent" hidden>↺ <span data-text="Auto">Auto</span></button>
           <span id="active" class="active" role="status" hidden></span>
         </div>
-        <span id="pet-count" class="pet-count" hidden></span>
       </div>
     </section>
 

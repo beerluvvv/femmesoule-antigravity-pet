@@ -6,7 +6,7 @@
 
 <h3>Custom FemmeSoule desktop companion &amp; native Google Antigravity sidebar pet with live agent reactions, quota &amp; context rings, focus timer, and EN / RU auto-locale</h3>
 
-**FemmeSoule Character** · **Native Sidebar** · **Floating Desktop Pet** · **Quota, CTX &amp; Timer Rings** · **EN / RU Auto-Locale**
+**FemmeSoule Character** · **Native Sidebar** · **Floating Desktop Pet** · **Antigravity UI Theme (Dark &amp; Light)** · **Quota, CTX &amp; Timer Rings** · **EN / RU Auto-Locale**
 
 🇺🇸 **English** · 🇷🇺 [Русский](README.ru.md)
 
@@ -42,7 +42,8 @@
 
 ## Highlights
 
-- **FemmeSoule Character &amp; Live Reactions** — Animated WebM poses (`idle`, `dangling`, `done`) with PNG frame fallbacks, headpats, drag-to-grab dangling physics, interactive toys (feather wand &amp; yarn ball), and custom English &amp; Russian speech bubbles.
+- **FemmeSoule Character &amp; Live Reactions** — Animated WebM poses (`idle`, `dangling`, `done`) with PNG frame fallbacks, headpats, drag-to-grab dangling physics, interactive toys (feather wand &amp; yarn ball), custom gothic-neon stage frame &amp; speech/thought/love bubbles, and English &amp; Russian quotes.
+- **Bundled FemmeSoule UI Theme (`femmesoule-theme/`)** — Gothic obsidian-plum, sakura-rose, and silver **Dark &amp; Light** theme pair for Google Antigravity with animated SVG Home wallpapers and calm Chat surfaces. Installed automatically alongside the pet plugin.
 - **Native Sidebar + Floating Desktop Pet** — Lives inside the Google Antigravity sidebar and optionally spawns a transparent, always-on-top desktop overlay with independent element positioning and 5 size presets (`60%` to `140%`).
 - **Quota, Context (CTX) &amp; Timer Rings** — Docked or detached circular widgets on the desktop for 5h/weekly model quotas (Gemini and Claude/GPT), live context fill &amp; cache-hit rate, and a built-in focus countdown timer with audio cue.
 - **API-Equivalent Value Tracker** — Estimates conversation and billing-cycle API list-price value plus prompt-cache savings from local recorded token transcripts.
@@ -56,6 +57,12 @@
 </p>
 
 ## Themes
+
+### Antigravity UI Theme (`femmesoule-theme/`)
+
+This repository also bundles the matching **FemmeSoule Theme** plugin for Google Antigravity (`femmesoule-dark` and `femmesoule-light`), featuring gothic obsidian-plum, sakura-rose, and silver palettes plus illustrated animated SVG wallpapers for Home and Chat views. The installer copies it to `~/.gemini/config/plugins/femmesoule-theme` automatically (pass `--no-theme` to skip it).
+
+### Sidebar Color Palettes
 
 Choose a sidebar color palette in **Settings → Sidebar → Color Theme**:
 
@@ -89,6 +96,8 @@ git clone https://github.com/beerluvvv/femmesoule-antigravity-pet.git
 cd femmesoule-antigravity-pet
 ./scripts/install.sh
 ```
+
+This installs both **`femmesoule-pet`** and **`femmesoule-theme`** into `~/.gemini/config/plugins/`. Pass `--no-theme` if you only want the pet plugin. After restarting Antigravity, select **FemmeSoule** in your Antigravity theme settings.
 
 ### 2. Enable the Floating Desktop Pet
 
@@ -132,6 +141,10 @@ femmesoule-antigravity-pet/
 │   ├── hit-test.mjs & layout.mjs   # Per-pixel hit testing & multi-monitor positioning
 │   ├── toy-renderer.mjs            # Interactive feather wand & yarn ball physics
 │   └── adapters/antigravity.mjs    # Antigravity state & quote adapter
+├── femmesoule-theme/               # Bundled Antigravity UI theme (Dark & Light)
+│   ├── plugin.json                 # Theme plugin manifest
+│   ├── themes/                     # femmesoule-dark.json & femmesoule-light.json
+│   └── assets/                     # Animated SVG Home/Chat wallpapers & logo
 ├── sidecars/gemini_chan/
 │   ├── main.mjs                    # Antigravity SidecarApp backend
 │   ├── app.js & index.html         # Sidebar UI, CTX card, API value & Settings dialog

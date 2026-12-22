@@ -570,8 +570,6 @@ function render(snapshot) {
   mode.setAttribute('aria-label', mode.title);
   $('active').hidden = !activeCount;
   setText('active', activeCount ? label('{count} active', { count: activeCount }) : '');
-  $('pet-count').hidden = petCount === 0;
-  setText('pet-count', '♡ ' + petCount);
   const charDisplayName = snapshot.characterId === 'femmesoule' ? 'FemmeSoule' : snapshot.characterId === 'claude' ? 'Claude-chan' : 'Gemini-chan';
   $('pet').setAttribute('aria-label', label('Pet {name}', { name: charDisplayName }) +
     (petCount ? ' (' + label('{count} pets', { count: petCount }) + ')' : ''));

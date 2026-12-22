@@ -725,6 +725,9 @@ function render(next) {
   if (next.timer) timerState = next.timer;
   if (role !== 'character') {
     ringsToggle.hidden = true;
+    if (!next.ringsCollapsed && rings[role]?.dataset.collapse === 'collapsed') {
+      delete rings[role].dataset.collapse;
+    }
     renderQuotaRing(next.showQuotaRing, next.quotaFraction, next.quotaLabel);
     renderContextRing(next.showContext, next.context, next.contextRingMode);
     renderTimerRing();
