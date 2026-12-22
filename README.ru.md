@@ -15,7 +15,7 @@
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-5B8DEF?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-F472B6?style=flat-square)
 
-[Возможности](#возможности) · [Скриншоты](#скриншоты) · [Темы оформления](#темы-оформления) · [Быстрый старт](#быстрый-старт) · [Архитектура](#архитектура)
+[Возможности](#возможности) · [Видео и скриншоты](#видео-и-скриншоты) · [Темы оформления](#темы-оформления) · [Быстрый старт](#быстрый-старт) · [Архитектура](#архитектура)
 
 </div>
 
@@ -50,11 +50,47 @@
 - **Автоматическое определение языка (EN / RU)** — При первом запуске определяет локаль ОС/браузера (`ru*` → Русский, Европа и остальной мир → English) с возможностью ручного выбора `Авто (Система)` / `English` / `Русский` в настройках и контекстном меню Desktop Pet.
 - **Единый локальный конфиг** — Боковая панель и Desktop Pet синхронизируются через один атомарный файл настроек (`~/.antigravity-femmesoule-pet/unified-config.json`) с файловой блокировкой.
 
-## Скриншоты
+## Видео и скриншоты
+
+### Видео-обзор
 
 <p align="center">
-  <img src="docs/images/femmesoule-preview.jpg" width="880" alt="FemmeSoule Pet в боковой панели Antigravity и на рабочем столе" />
+  <a href="docs/images/FemmeSoule-Pet-Showcase-v2.mp4">
+    <img src="docs/images/femmesoule-showcase.webp" width="860" alt="Анимированный обзор FemmeSoule Pet — нажмите для просмотра полного MP4 1080p со звуком" />
+  </a>
+  <br />
+  <sub>
+    ▶ <a href="docs/images/FemmeSoule-Pet-Showcase-v2.mp4"><b>Смотреть / скачать полное видео 1080p со звуком (40 сек)</b></a> — боковая панель, готические облачка, Desktop Pet, кольца и тема FemmeSoule
+  </sub>
 </p>
+
+### Desktop Pet и тема FemmeSoule
+
+<p align="center">
+  <img src="docs/images/femmesoule-desktop.jpg" width="860" alt="Плавающий FemmeSoule Desktop Pet с кольцами таймера, CTX и квоты поверх обоев темы FemmeSoule" />
+  <br />
+  <sub><b>Плавающий Desktop Pet</b> с кольцами таймера, контекста (CTX) и квоты поверх встроенной темы <code>femmesoule-dark</code></sub>
+</p>
+
+### Нативная боковая панель
+
+<table>
+<tr>
+<td align="center" width="260">
+  <img src="docs/images/femmesoule-sidebar.jpg" width="230" alt="Нативная боковая панель FemmeSoule Pet с готически-неоновой рамкой, карточкой Context, API-эквивалентом и лимитами моделей" />
+</td>
+<td valign="middle">
+
+**Всё в одной нативной панели Antigravity:**
+
+- **Готически-неоновая сцена питомца** — Розово-фиолетовая градиентная рамка с рожками, кружевным гребнем и искрами, живые анимации, поглаживания и компактный статус (`Auto · Idle`).
+- **Карточка контекста (CTX)** — Текущее заполнение окна, число токенов, кэш-хит последнего запроса, свободный запас и разбивка по сообщениям, ответам, вызовам инструментов и системе.
+- **API-эквивалент** — Переключатель `Auto` / `Gemini` / `Claude/GPT` с оценкой стоимости текущего чата и цикла, а также экономией от кэша.
+- **Квоты моделей** — Недельный и 5-часовой лимиты с обратным отсчётом до сброса, индикатором темпа и привязкой к кольцу на рабочем столе.
+
+</td>
+</tr>
+</table>
 
 ## Темы оформления
 
@@ -141,6 +177,11 @@ femmesoule-antigravity-pet/
 │   ├── hit-test.mjs & layout.mjs   # Попиксельный hit-test и раскладка по мониторам
 │   ├── toy-renderer.mjs            # Физика дразнилки с пером и клубка ниток
 │   └── adapters/antigravity.mjs    # Адаптер состояний и реплик Antigravity
+├── docs/images/                    # Видео и скриншоты для README
+│   ├── femmesoule-showcase.webp    # Анимированное превью 40-сек обзора
+│   ├── FemmeSoule-Pet-Showcase-v2.mp4 # Полное видео 1080p со звуком
+│   ├── femmesoule-desktop.jpg      # Desktop Pet и кольца поверх обоев темы
+│   └── femmesoule-sidebar.jpg      # Скриншот боковой панели Antigravity
 ├── femmesoule-theme/               # Встроенная тема UI для Antigravity (Dark & Light)
 │   ├── plugin.json                 # Манифест плагина темы
 │   ├── themes/                     # femmesoule-dark.json и femmesoule-light.json

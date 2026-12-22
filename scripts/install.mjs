@@ -9,7 +9,7 @@ const packageFiles = [
   'plugin.json', 'hooks.json', 'package.json', 'LICENSE',
   'README.md', 'README.ru.md',
   'scripts', 'sidecars', 'desktop', 'assets', 'tests',
-  'docs/images/femmesoule-preview.jpg'
+  'docs/images/femmesoule-desktop.jpg', 'docs/images/femmesoule-sidebar.jpg'
 ];
 const excluded = new Set(['.git', '.DS_Store', '.runtime', 'node_modules']);
 const usage = 'Usage: node scripts/install.mjs [--no-theme] [--t3-code | --no-t3-code] [--register-config <config-dir> ...]';

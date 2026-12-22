@@ -15,7 +15,7 @@
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-5B8DEF?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-F472B6?style=flat-square)
 
-[Highlights](#highlights) · [Screenshots](#screenshots) · [Themes](#themes) · [Quick Start](#quick-start) · [Architecture](#architecture)
+[Highlights](#highlights) · [Showcase](#showcase--screenshots) · [Themes](#themes) · [Quick Start](#quick-start) · [Architecture](#architecture)
 
 </div>
 
@@ -50,11 +50,47 @@
 - **Automatic EN / RU Language Detection** — Detects your OS/browser locale on startup (`ru*` → Russian, Europe &amp; rest of the world → English) with an `Auto (System)` / `English` / `Русский` switcher in Settings and the desktop context menu.
 - **Unified Local Configuration** — Sidebar and desktop pet share a single atomic config file (`~/.antigravity-femmesoule-pet/unified-config.json`) with file locking and live cross-process sync.
 
-## Screenshots
+## Showcase &amp; Screenshots
+
+### Video Showcase
 
 <p align="center">
-  <img src="docs/images/femmesoule-preview.jpg" width="880" alt="FemmeSoule Pet in the Antigravity sidebar and floating on the desktop" />
+  <a href="docs/images/FemmeSoule-Pet-Showcase-v2.mp4">
+    <img src="docs/images/femmesoule-showcase.webp" width="860" alt="FemmeSoule Pet animated showcase — click for full 1080p MP4 with audio" />
+  </a>
+  <br />
+  <sub>
+    ▶ <a href="docs/images/FemmeSoule-Pet-Showcase-v2.mp4"><b>Watch / Download full 1080p MP4 with audio (40s)</b></a> — live sidebar, gothic-neon bubbles, floating Desktop Pet, rings &amp; FemmeSoule theme
+  </sub>
 </p>
+
+### Desktop Pet &amp; FemmeSoule Theme
+
+<p align="center">
+  <img src="docs/images/femmesoule-desktop.jpg" width="860" alt="FemmeSoule floating Desktop Pet with Timer, CTX, and Quota rings over the FemmeSoule gothic-archway wallpaper" />
+  <br />
+  <sub><b>Floating Desktop Pet</b> with detached Timer, Context (CTX), and Quota rings over the bundled <code>femmesoule-dark</code> theme wallpaper</sub>
+</p>
+
+### Native Sidebar
+
+<table>
+<tr>
+<td align="center" width="260">
+  <img src="docs/images/femmesoule-sidebar.jpg" width="230" alt="FemmeSoule Pet native Antigravity sidebar with gothic-neon horned frame, Context card, API-equivalent value, and Model Quotas" />
+</td>
+<td valign="middle">
+
+**Everything in one native Antigravity panel:**
+
+- **Gothic-Neon Companion Stage** — Custom pink-to-violet horned frame with lace crest &amp; sparkles, live animations, interactive headpats, and pill status badge (`Auto · Idle`).
+- **Context Window (CTX) Card** — Real-time fill percentage, token counts, last-call cache hit rate, free headroom, and color-coded breakdown (messages, replies, tool calls, system/extensions).
+- **API-Equivalent Value Card** — Switchable `Auto` / `Gemini` / `Claude/GPT` spend estimate for both the current conversation and billing cycle, plus prompt-cache savings.
+- **Model Quotas** — Weekly and 5-hour limits with reset countdowns, pace indicator, and one-click ring binding.
+
+</td>
+</tr>
+</table>
 
 ## Themes
 
@@ -141,6 +177,11 @@ femmesoule-antigravity-pet/
 │   ├── hit-test.mjs & layout.mjs   # Per-pixel hit testing & multi-monitor positioning
 │   ├── toy-renderer.mjs            # Interactive feather wand & yarn ball physics
 │   └── adapters/antigravity.mjs    # Antigravity state & quote adapter
+├── docs/images/                    # README showcase video & screenshots
+│   ├── femmesoule-showcase.webp    # Inline animated preview of the 40s demo
+│   ├── FemmeSoule-Pet-Showcase-v2.mp4 # Full 1080p showcase video with audio
+│   ├── femmesoule-desktop.jpg      # Desktop Pet & rings over theme wallpaper
+│   └── femmesoule-sidebar.jpg      # Native Antigravity sidebar screenshot
 ├── femmesoule-theme/               # Bundled Antigravity UI theme (Dark & Light)
 │   ├── plugin.json                 # Theme plugin manifest
 │   ├── themes/                     # femmesoule-dark.json & femmesoule-light.json
