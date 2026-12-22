@@ -4,9 +4,9 @@
 
 # FemmeSoule Pet
 
-<h3>Interactive desktop companion &amp; native Antigravity sidebar pet with live agent reactions, quota rings, context (CTX) breakdown, and API-equivalent tracker</h3>
+<h3>Custom FemmeSoule desktop companion &amp; native Google Antigravity sidebar pet with live agent reactions, quota &amp; context rings, focus timer, and EN / RU auto-locale</h3>
 
-**Native Sidebar** · **Floating Desktop Pet** · **Live Agent Hooks** · **Quota &amp; CTX Rings** · **EN / RU Auto-Locale**
+**FemmeSoule Character** · **Native Sidebar** · **Floating Desktop Pet** · **Quota, CTX &amp; Timer Rings** · **EN / RU Auto-Locale**
 
 🇺🇸 **English** · 🇷🇺 [Русский](README.ru.md)
 
@@ -25,7 +25,7 @@
 <tr>
 <td>
 
-**FemmeSoule Pet** is a custom-character companion plugin for **Google Antigravity**. It pairs a native Antigravity sidebar panel with a transparent, always-on-top **Electron desktop pet** that reacts in real time to agent hooks, tracks local 5-hour and weekly model quotas, visualizes conversation context (CTX) usage, estimates API-equivalent spend &amp; cache savings, and automatically adapts its interface between **English** and **Russian** based on your system locale.
+**FemmeSoule Pet** is a custom-character companion plugin for **Google Antigravity**, built on top of [OrangeOrcaDraws/gemini-chan-antigravity-pet](https://github.com/OrangeOrcaDraws/gemini-chan-antigravity-pet). It brings **FemmeSoule** into both the native Antigravity sidebar and a transparent, always-on-top **Electron desktop overlay** that reacts to your agent's live hooks, shows 5-hour &amp; weekly model quotas, breaks down context window (CTX) usage, estimates API-equivalent spend, and automatically adapts between **English** and **Russian** based on your system locale.
 
 </td>
 </tr>
@@ -36,27 +36,23 @@
 | Layer | Technology | Role | Details |
 | :--- | :--- | :--- | :--- |
 | **Plugin &amp; Hooks** | Node.js 22+ ESM | Antigravity hook bridge &amp; sidecar | Zero-dependency runtime (`hooks.json`, `plugin.json`) |
-| **Sidebar UI** | HTML / CSS / Vanilla JS | Native Antigravity sidecar panel | Live character stage, CTX card, API value card, quota meters |
+| **Sidebar UI** | HTML / CSS / Vanilla JS | Native Antigravity sidecar panel | FemmeSoule stage, CTX card, API value card, quota meters |
 | **Desktop Overlay** | Electron 45 | Floating transparent desktop pet | Click-through hit-testing, draggable pet &amp; detached rings |
 | **Localization** | Built-in EN / RU i18n | Automatic OS &amp; browser locale detection | `Auto (System)` · `English` · `Русский` persisted in config |
 
 ## Highlights
 
-- **FemmeSoule Character &amp; Live Reactions** — Animated WebM poses (`idle`, `dangling`, `done`) with PNG frame fallbacks, interactive headpats, drag-to-grab physics, toys (feather wand &amp; yarn ball), and localized speech bubbles.
-- **Native Sidebar + Floating Desktop Pet** — Runs directly inside the Google Antigravity sidebar and optionally spawns a transparent, always-on-top desktop overlay with per-element positioning and 5 size presets (`60%` to `140%`).
-- **Quota, Context (CTX) &amp; Timer Rings** — Detached or docked circular meters on the desktop for 5h/weekly model quotas (Gemini and Claude/GPT), live context window fill &amp; cache-hit rate, and a built-in focus countdown timer with audio cue.
+- **FemmeSoule Character &amp; Live Reactions** — Animated WebM poses (`idle`, `dangling`, `done`) with PNG frame fallbacks, headpats, drag-to-grab dangling physics, interactive toys (feather wand &amp; yarn ball), and custom English &amp; Russian speech bubbles.
+- **Native Sidebar + Floating Desktop Pet** — Lives inside the Google Antigravity sidebar and optionally spawns a transparent, always-on-top desktop overlay with independent element positioning and 5 size presets (`60%` to `140%`).
+- **Quota, Context (CTX) &amp; Timer Rings** — Docked or detached circular widgets on the desktop for 5h/weekly model quotas (Gemini and Claude/GPT), live context fill &amp; cache-hit rate, and a built-in focus countdown timer with audio cue.
 - **API-Equivalent Value Tracker** — Estimates conversation and billing-cycle API list-price value plus prompt-cache savings from local recorded token transcripts.
-- **Automatic EN / RU Language Detection** — Detects your OS/browser locale on startup (`ru*` → Russian, Europe &amp; rest of the world → English) with an `Auto (System)` / `English` / `Русский` switcher in Settings and the desktop tray menu.
+- **Automatic EN / RU Language Detection** — Detects your OS/browser locale on startup (`ru*` → Russian, Europe &amp; rest of the world → English) with an `Auto (System)` / `English` / `Русский` switcher in Settings and the desktop context menu.
 - **Unified Local Configuration** — Sidebar and desktop pet share a single atomic config file (`~/.antigravity-femmesoule-pet/unified-config.json`) with file locking and live cross-process sync.
 
 ## Screenshots
 
 <p align="center">
   <img src="docs/images/femmesoule-preview.jpg" width="880" alt="FemmeSoule Pet in the Antigravity sidebar and floating on the desktop" />
-</p>
-
-<p align="center">
-  <img src="docs/images/states-showcase.png" width="880" alt="Companion states and animations showcase" />
 </p>
 
 ## Themes
@@ -127,11 +123,8 @@ femmesoule-antigravity-pet/
 ├── assets/
 │   ├── logo.png                    # Plugin logo
 │   ├── characters/femmesoule/      # FemmeSoule sprites, WebM poses & EN/RU quotes
-│   ├── characters/claude/          # Secondary character assets
-│   ├── duets/                      # Parallel session duet clips
-│   ├── skins/pajamas/              # Routine outfit pack
 │   ├── sounds/                     # Timer completion audio cue
-│   ├── states/ & videos/           # Base companion animations
+│   └── ...                         # Upstream base assets & fallback media
 ├── desktop/
 │   ├── main.mjs                    # Electron main process, tray/context menus & IPC
 │   ├── renderer.js                 # Transparent overlay renderer, rings & timer HUD
@@ -156,8 +149,14 @@ femmesoule-antigravity-pet/
 └── plugin.json                     # Antigravity plugin manifest
 ```
 
-## License
+## License &amp; Credits
 
 Licensed under the [MIT License](LICENSE).
 
-> Based on the upstream Gemini-chan plugin by **OrangeOrcaDraws**. Original Gemini-chan illustrations in `assets/` and their previews in `docs/images/` remain under OrangeOrcaDraws's non-commercial attribution terms as detailed in [LICENSE](LICENSE).
+> Based on the original **[gemini-chan-antigravity-pet](https://github.com/OrangeOrcaDraws/gemini-chan-antigravity-pet)** plugin by **OrangeOrcaDraws** ([@OrangeOrcaDraws on X](https://x.com/OrangeOrcaDraws)). Original Gemini-chan illustrations in `assets/` remain under OrangeOrcaDraws's non-commercial attribution terms as detailed in [LICENSE](LICENSE).
+
+---
+
+*P.S. Yes, I know the tail differs from the original, but I think she looks way cuter with it.*
+
+*P.P.S. Later on, once I finish polishing the plugin, I plan to release a standalone desktop app featuring this cute girl 😊*
